@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Admin sign in | Trustdent Supplies</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="theme.css" />
+  </head>
+  <body class="login-page">
+    <main class="login-card">
+      <div class="login-brand">
+        <span class="brand-mark" aria-hidden="true">T</span>
+        <h1 class="login-title">Trustdent Supplies</h1>
+        <p class="login-subtitle">Staff sign in</p>
+      </div>
+
+      <div class="alert alert-error" role="alert">Email or password is incorrect. Try again.</div>
+
+      <form>
+        <div class="field">
+          <label for="email">Email</label>
+          <input class="input" id="email" type="email" value="priya@trustdent.in" autocomplete="username" />
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <input class="input" id="password" type="password" value="wrong-password" autocomplete="current-password" />
+        </div>
+        <button class="btn btn-primary btn-block" type="button" disabled>
+          <span class="spinner" aria-hidden="true"></span>
+          Signing in
+        </button>
+      </form>
+
+      <p class="login-footer">Accounts are created by the store owner. There is no public sign-up or email reset.</p>
+    </main>
+  </body>
+</html>

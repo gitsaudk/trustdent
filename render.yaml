@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: dentalbro-api
+    runtime: node
+    rootDir: .
+    buildCommand: npm install && npm run build --workspace @dentalbro/shared && npm run build --workspace @dentalbro/server
+    startCommand: npm run start --workspace @dentalbro/server
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 10000
+      - key: MONGO_URI
+        sync: false
+      - key: CLIENT_URL
+        sync: false
