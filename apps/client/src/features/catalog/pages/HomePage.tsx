@@ -36,9 +36,11 @@ export function HomePage({ mode = "home" }: { mode?: CatalogMode }) {
   };
   const { products, loading, error } = useProducts(query);
   const { addToCart } = useCart();
-  const jawSet = products.find((product) => product.name === "Homo Sapien Original Jaw Set");
+  // Books have their own year-wise page, so they stay out of the supplies grid.
+  const supplies = products.filter((product) => product.category !== "books" && product.category !== "deals");
+  const jawSet = supplies.find((product) => product.name === "Homo Sapien Original Jaw Set");
   const showHighlights = !query.year && !query.category && !query.subCategory && !query.search;
-  const hasYearSpecificProducts = products.some((product) => product.year !== "all");
+  const hasYearSpecificProducts = supplies.some((product) => product.year !== "all");
   const copy = sectionCopy[mode];
 
   function setFilter(key: string, value: string) {
@@ -114,7 +116,7 @@ export function HomePage({ mode = "home" }: { mode?: CatalogMode }) {
             <h2>{copy.title}</h2>
           </div>
           <p className="result-count" aria-live="polite">
-            {loading ? "Loading" : `${products.length} ${products.length === 1 ? "item" : "items"}`}
+            {loading ? "Loading" : `${supplies.length} ${supplies.length === 1 ? "item" : "items"}`}
           </p>
         </div>
 

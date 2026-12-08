@@ -51,6 +51,7 @@ export function Navbar() {
             </div>
           </details>
           <NavLink to="/typodonts">PCC &amp; typodonts</NavLink>
+          <NavLink to="/books">Books</NavLink>
           <NavLink to="/products" end>All supplies</NavLink>
         </nav>
 
@@ -103,6 +104,7 @@ export function Navbar() {
             <NavLink to="/" end>Home</NavLink>
             <NavLink to="/instruments">Instruments</NavLink>
             <NavLink to="/typodonts">PCC &amp; typodonts</NavLink>
+            <NavLink to="/books">Books</NavLink>
             <NavLink to="/products">All supplies</NavLink>
             <a href={SUPPORT_LINK} target="_blank" rel="noreferrer">
               <MessageCircle size={16} strokeWidth={1.5} aria-hidden="true" /> WhatsApp support

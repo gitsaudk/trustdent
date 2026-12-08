@@ -7,11 +7,12 @@ import { apiClient } from "../../../api/axiosClient";
 import { useCart } from "../../cart/context/CartContext";
 import { describeTooth, readFdiNumber } from "../lib/fdi";
 import { productFallback, productImage } from "../lib/productImage";
+import { ACADEMIC_YEAR_LABELS } from "../lib/years";
 
 const categoryCopy: Record<ProductCategory, { label: string; path: string }> = {
   instruments: { label: "Instruments", path: "/instruments" },
   typodonts: { label: "PCC & typodonts", path: "/typodonts" },
-  books: { label: "Books", path: "/products?category=books" },
+  books: { label: "Books", path: "/books" },
   deals: { label: "Deals", path: "/products?category=deals" }
 };
 
@@ -69,7 +70,11 @@ export function ProductDetailPage() {
   const tooth = describeTooth(readFdiNumber(`${product.name} ${product.subCategory ?? ""}`) ?? 0);
   const category = categoryCopy[product.category];
   const title = tooth ? tooth.position : product.name;
-  const meta = tooth ? `FDI ${tooth.number} · ${tooth.quadrant}` : product.subCategory || category.label;
+  const meta = tooth
+    ? `FDI ${tooth.number} · ${tooth.quadrant}`
+    : product.category === "books"
+      ? `${product.subCategory ?? "Books"} · ${ACADEMIC_YEAR_LABELS[product.year]}`
+      : product.subCategory || category.label;
 
   return (
     <main className="product-detail">

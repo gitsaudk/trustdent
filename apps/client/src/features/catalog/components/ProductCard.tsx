@@ -4,6 +4,7 @@ import { Plus } from "lucide-react";
 import type { IProduct } from "@dentalbro/shared";
 import { describeTooth, readFdiNumber } from "../lib/fdi";
 import { productFallback, productImage } from "../lib/productImage";
+import { ACADEMIC_YEAR_LABELS } from "../lib/years";
 
 export function ProductCard({ product, onAddToCart }: { product: IProduct; onAddToCart: (product: IProduct) => void }) {
   const fallback = productFallback(product);
@@ -12,7 +13,11 @@ export function ProductCard({ product, onAddToCart }: { product: IProduct; onAdd
   const productLink = product._id ? `/products/${product._id}` : undefined;
   const tooth = describeTooth(readFdiNumber(`${product.name} ${product.subCategory ?? ""}`) ?? 0);
   const title = tooth ? tooth.position : product.name;
-  const meta = tooth ? `PCC · ${tooth.quadrant}` : product.subCategory || product.category;
+  const meta = tooth
+    ? `PCC · ${tooth.quadrant}`
+    : product.category === "books"
+      ? `${product.subCategory ?? "Books"} · ${ACADEMIC_YEAR_LABELS[product.year]}`
+      : product.subCategory || product.category;
   const price = `₹${product.price.toLocaleString("en-IN")}`;
 
   const media = tooth ? (
