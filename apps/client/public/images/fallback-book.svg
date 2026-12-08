@@ -1,1 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480"><rect width="640" height="480" fill="#eef7fb"/><path d="M220 125h190q25 0 25 25v165H245q-25 0-25-25z" fill="#fff" stroke="#0878bd" stroke-width="12"/><path d="M245 155h145m-145 38h125m-125 38h110" stroke="#9acfe7" stroke-width="10"/><text x="320" y="390" fill="#183153" font-family="Arial,sans-serif" font-size="28" text-anchor="middle">Dental textbook</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" role="img" aria-label="Dental textbook">
+  <g fill="none" stroke="#8d9a93" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M92 66h120c8 0 14 6 14 14v98c0 6-5 10-11 10H96c-7 0-12-5-12-12V78c0-7 3-12 8-12Z" fill="#fff"/>
+    <path d="M104 66v102h122"/>
+    <path d="M126 96h74M126 116h74M126 136h48"/>
+  </g>
+</svg>

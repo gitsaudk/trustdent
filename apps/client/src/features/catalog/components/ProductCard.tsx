@@ -1,45 +1,58 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import type { IProduct, ProductCategory } from "@dentalbro/shared";
-
-const fallbackImages: Record<ProductCategory, string> = {
-  instruments: "/images/fallback-instrument.svg",
-  typodonts: "/images/fallback-typodont.svg",
-  books: "/images/fallback-book.svg",
-  deals: "/images/fallback-deal.svg"
-};
+import { Plus } from "lucide-react";
+import type { IProduct } from "@dentalbro/shared";
+import { describeTooth, readFdiNumber } from "../lib/fdi";
+import { productFallback, productImage } from "../lib/productImage";
 
 export function ProductCard({ product, onAddToCart }: { product: IProduct; onAddToCart: (product: IProduct) => void }) {
-  const fallback = fallbackImages[product.category];
-  const [image, setImage] = useState(product.imageUrl || fallback);
+  const fallback = productFallback(product);
+  const [image, setImage] = useState(() => productImage(product));
   const [failed, setFailed] = useState(false);
   const productLink = product._id ? `/products/${product._id}` : undefined;
+  const tooth = describeTooth(readFdiNumber(`${product.name} ${product.subCategory ?? ""}`) ?? 0);
+  const title = tooth ? tooth.position : product.name;
+  const meta = tooth ? `PCC · ${tooth.quadrant}` : product.subCategory || product.category;
+  const price = `₹${product.price.toLocaleString("en-IN")}`;
+
+  const media = tooth ? (
+    <span className="tooth-number">{tooth.number}</span>
+  ) : !failed ? (
+    <img
+      src={image}
+      alt=""
+      loading="lazy"
+      onError={() => {
+        if (image !== fallback) setImage(fallback);
+        else setFailed(true);
+      }}
+    />
+  ) : (
+    <span className="image-fallback">{product.category}</span>
+  );
 
   return (
     <article className="product-card">
       {productLink ? (
-        <Link className="product-image-frame product-image-link" to={productLink} aria-label={`View ${product.name}`}>
-          {!failed ? <img src={image} alt="" loading="lazy" onError={() => {
-            if (image !== fallback) setImage(fallback);
-            else setFailed(true);
-          }} /> : <div className="image-fallback">{product.category}</div>}
+        <Link className="product-media" to={productLink} aria-label={tooth ? `View FDI ${tooth.number}, ${tooth.position.toLowerCase()}` : `View ${product.name}`}>
+          {media}
         </Link>
       ) : (
-        <div className="product-image-frame">
-          {!failed ? <img src={image} alt={product.name} loading="lazy" onError={() => {
-            if (image !== fallback) setImage(fallback);
-            else setFailed(true);
-          }} /> : <div className="image-fallback">{product.category}</div>}
-        </div>
+        <div className="product-media">{media}</div>
       )}
       <div className="product-info">
-        <p className="product-meta">{product.year} · {product.category}</p>
-        <h3>{productLink ? <Link to={productLink}>{product.name}</Link> : product.name}</h3>
-        <p className="product-subcategory">{product.subCategory || product.description}</p>
+        <p className="product-meta">{meta}</p>
+        <h3>{title}</h3>
         <div className="product-buy-row">
-          <strong>₹{product.price.toLocaleString("en-IN")}</strong>
-          <button disabled={!product.inStock} onClick={() => onAddToCart(product)}>
-            {product.inStock ? "Add to cart" : "Out of stock"}
+          <span className="price">{price}</span>
+          <button
+            type="button"
+            disabled={!product.inStock}
+            onClick={() => onAddToCart(product)}
+            aria-label={`Add ${title} to cart`}
+          >
+            <Plus size={15} strokeWidth={1.75} aria-hidden="true" />
+            {product.inStock ? "Add" : "Out of stock"}
           </button>
         </div>
       </div>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" role="img" aria-label="Dental burs">
+  <g fill="none" stroke="#8d9a93" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="rotate(-18 110 120)">
+      <path d="M64 120h64" stroke-width="7" stroke="#e9edea"/>
+      <path d="M64 120h64" stroke-width="3"/>
+      <path d="M128 104c14 0 22 7 22 16s-8 16-22 16Z" fill="#fff"/>
+    </g>
+    <g transform="rotate(-18 190 120) translate(60 -2)">
+      <path d="M64 120h64" stroke-width="7" stroke="#e9edea"/>
+      <path d="M64 120h64" stroke-width="3"/>
+      <path d="M128 108c10 0 18 5 18 12s-8 12-18 12Z" fill="#fff"/>
+    </g>
+    <g transform="rotate(-18 250 120) translate(120 30)">
+      <path d="M64 120h52" stroke-width="7" stroke="#e9edea"/>
+      <path d="M64 120h52" stroke-width="3"/>
+      <circle cx="126" cy="120" r="12" fill="#fff"/>
+    </g>
+  </g>
+</svg>

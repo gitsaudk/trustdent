@@ -1,6 +1,10 @@
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Link, NavLink, useLocation, useNavigate, useSearchParams } from "react-router-dom";
+import { ChevronDown, Menu, MessageCircle, Search, ShoppingBag, X } from "lucide-react";
 import { useCart } from "../features/cart/context/CartContext";
+import { BrandMark } from "./BrandMark";
+
+const SUPPORT_LINK = "https://wa.me/917887861796";
 
 export function Navbar() {
   const { count } = useCart();
@@ -9,8 +13,14 @@ export function Navbar() {
   const [searchParams] = useSearchParams();
   const query = searchParams.get("search") || "";
   const [search, setSearch] = useState(query);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const dropdownRef = useRef<HTMLDetailsElement>(null);
 
   useEffect(() => setSearch(query), [query]);
+  useEffect(() => {
+    setMenuOpen(false);
+    if (dropdownRef.current) dropdownRef.current.open = false;
+  }, [location.pathname, location.search]);
 
   function submitSearch(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -22,33 +32,84 @@ export function Navbar() {
   }
 
   return (
-    <header className="store-navigation">
-      <div className="store-header">
-        <Link className="brand" to="/"><span className="brand-mark">🦷</span><span>TRUSTDENT<span> SUPPLIES</span></span></Link>
+    <header className="site-header">
+      <div className="header-bar">
+        <Link className="brand" to="/">
+          <BrandMark />
+          <span className="brand-name">Trustdent<span> Supplies</span></span>
+        </Link>
+
+        <nav className="primary-nav" aria-label="Store">
+          <NavLink to="/" end>Home</NavLink>
+          <details ref={dropdownRef} className={`nav-dropdown${location.pathname === "/instruments" ? " current" : ""}`}>
+            <summary>Instruments <ChevronDown size={14} strokeWidth={1.5} aria-hidden="true" /></summary>
+            <div className="nav-dropdown-menu">
+              <Link to="/instruments">All instruments</Link>
+              <Link to="/instruments?search=bur">Dental burs</Link>
+              <Link to="/instruments?search=contra">Contra handpieces</Link>
+              <Link to="/instruments?search=aerotor">Aerotor handpieces</Link>
+            </div>
+          </details>
+          <NavLink to="/typodonts">PCC &amp; typodonts</NavLink>
+          <NavLink to="/products" end>All supplies</NavLink>
+        </nav>
+
         <form className="header-search" role="search" onSubmit={submitSearch}>
           <label className="visually-hidden" htmlFor="store-search">Search supplies</label>
-          <input id="store-search" type="search" placeholder="Search supplies or FDI number..." value={search} onChange={(event) => setSearch(event.target.value)} />
-          <button type="submit" aria-label="Search">⌕</button>
+          <Search size={16} strokeWidth={1.5} aria-hidden="true" />
+          <input
+            id="store-search"
+            type="search"
+            placeholder="Search supplies or FDI"
+            value={search}
+            onChange={(event) => setSearch(event.target.value)}
+          />
+          <button type="submit" className="visually-hidden">Search</button>
         </form>
-        <Link className="cart-nav-link" to="/cart">
-          <span aria-hidden="true">🛒</span><span>Cart</span><span className="cart-count">{count}</span>
+
+        <Link className="cart-link" to="/cart">
+          <ShoppingBag size={18} strokeWidth={1.5} aria-hidden="true" />
+          <span>Cart</span>
+          <span className="cart-count">{count}</span>
         </Link>
+
+        <button
+          className="menu-toggle"
+          type="button"
+          aria-expanded={menuOpen}
+          aria-controls="mobile-menu"
+          onClick={() => setMenuOpen((open) => !open)}
+        >
+          {menuOpen ? <X size={20} strokeWidth={1.5} aria-hidden="true" /> : <Menu size={20} strokeWidth={1.5} aria-hidden="true" />}
+          <span className="visually-hidden">{menuOpen ? "Close menu" : "Open menu"}</span>
+        </button>
       </div>
-      <nav className="category-nav" aria-label="Store navigation">
-        <NavLink to="/" end>⌂ <span>Home</span></NavLink>
-        <details className={`nav-dropdown${location.pathname === "/instruments" ? " current" : ""}`}>
-          <summary>Instruments <span aria-hidden="true">⌄</span></summary>
-          <div className="nav-dropdown-menu">
-            <Link to="/instruments">All instruments</Link>
-            <Link to="/instruments?search=bur">Dental burs</Link>
-            <Link to="/instruments?search=contra">Contra handpieces</Link>
-            <Link to="/instruments?search=aerotor">Aerotor handpieces</Link>
-          </div>
-        </details>
-        <NavLink to="/typodonts">PCC &amp; typodonts</NavLink>
-        <NavLink to="/products" end>All supplies</NavLink>
-        <a className="category-support" href="https://wa.me/917887861796" target="_blank" rel="noreferrer">WhatsApp support ↗</a>
-      </nav>
+
+      {menuOpen && (
+        <div className="mobile-menu" id="mobile-menu">
+          <form className="header-search" role="search" onSubmit={submitSearch}>
+            <label className="visually-hidden" htmlFor="mobile-search">Search supplies</label>
+            <Search size={16} strokeWidth={1.5} aria-hidden="true" />
+            <input
+              id="mobile-search"
+              type="search"
+              placeholder="Search supplies or FDI"
+              value={search}
+              onChange={(event) => setSearch(event.target.value)}
+            />
+            <button type="submit" className="visually-hidden">Search</button>
+          </form>
+          <nav aria-label="Store">
+            <NavLink to="/" end>Home</NavLink>
+            <NavLink to="/instruments">Instruments</NavLink>
+            <NavLink to="/typodonts">PCC &amp; typodonts</NavLink>
+            <NavLink to="/products">All supplies</NavLink>
+            <a href={SUPPORT_LINK} target="_blank" rel="noreferrer">
+              <MessageCircle size={16} strokeWidth={1.5} aria-hidden="true" /> WhatsApp support
+            </a>
+          </nav>
+        </div>
+      )}
     </header>
   );
 }

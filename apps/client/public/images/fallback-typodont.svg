@@ -1,1 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480"><rect width="640" height="480" fill="#eef7fb"/><path d="M220 170q100-90 200 0v85q-100 95-200 0z" fill="#fff" stroke="#0878bd" stroke-width="12"/><path d="M245 190v52m38-76v88m38-95v94m38-85v83m38-62v56" stroke="#9acfe7" stroke-width="12"/><text x="320" y="390" fill="#183153" font-family="Arial,sans-serif" font-size="28" text-anchor="middle">Typodont model</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" role="img" aria-label="Typodont tooth">
+  <g fill="none" stroke="#8d9a93" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M160 60c18 0 26 10 38 10 9 0 14-4 20-4 12 0 20 12 20 30 0 26-14 44-24 62-6 10-8 24-12 30-4 6-11 6-15 0-5-8-8-20-11-32-3-10-7-16-16-16s-13 6-16 16c-3 12-6 24-11 32-4 6-11 6-15 0-4-6-6-20-12-30-10-18-24-36-24-62 0-18 8-30 20-30 6 0 11 4 20 4 12 0 20-10 38-10Z" fill="#fff"/>
+  </g>
+</svg>
