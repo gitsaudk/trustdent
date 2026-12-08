@@ -8,6 +8,7 @@ import { QuickCategoryGrid } from "../components/QuickCategoryGrid";
 import { ActiveFilterBar } from "../components/ActiveFilterBar";
 import { FdiNumberingGuide } from "../components/FdiNumberingGuide";
 import { TypodontArch } from "../components/TypodontArch";
+import { ToothSetBuilder } from "../components/ToothSetBuilder";
 import { useCart } from "../../cart/context/CartContext";
 
 type CatalogMode = "home" | "catalog" | "instruments" | "typodonts";
@@ -139,6 +140,8 @@ export function HomePage({ mode = "home" }: { mode?: CatalogMode }) {
         )}
 
         {((!catalogOnly && showHighlights) || mode === "typodonts") && <FdiNumberingGuide />}
+
+        {mode === "typodonts" && <ToothSetBuilder />}
 
         <div className="catalog-toolbar">
           <div className="segmented" role="group" aria-label="Filter by product category">

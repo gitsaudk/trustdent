@@ -12,7 +12,7 @@ interface CartContextValue {
   items: CartProduct[];
   count: number;
   totalAmount: number;
-  addToCart: (product: IProduct) => void;
+  addToCart: (product: IProduct, quantity?: number) => void;
   removeFromCart: (productId: string) => void;
   updateQuantity: (productId: string, quantity: number) => void;
   clearCart: () => void;
@@ -41,18 +41,18 @@ export function CartProvider({ children }: { children: ReactNode }) {
     items,
     count: items.reduce((total, item) => total + item.quantity, 0),
     totalAmount: items.reduce((total, item) => total + item.price * item.quantity, 0),
-    addToCart: (product) => setItems((current) => {
+    addToCart: (product, quantity = 1) => setItems((current) => {
       const id = product._id;
-      if (!id) return current;
+      if (!id || quantity < 1) return current;
       const exists = current.find((item) => item.product === id);
-      if (exists) return current.map((item) => item.product === id ? { ...item, quantity: item.quantity + 1 } : item);
+      if (exists) return current.map((item) => item.product === id ? { ...item, quantity: item.quantity + quantity } : item);
       return [...current, {
         product: id,
         name: product.name,
         price: product.price,
         imageUrl: product.imageUrl,
         category: product.category,
-        quantity: 1
+        quantity
       }];
     }),
     removeFromCart: (productId) => setItems((current) => current.filter((item) => item.product !== productId)),

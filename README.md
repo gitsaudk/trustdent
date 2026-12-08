@@ -103,3 +103,5 @@ Two Render services share this monorepo.
 - Rewrite: `/*` to `/index.html` so React Router handles deep links
 
 Run `npm run seed` once from the API service shell to load the catalogue.
+
+Both services deploy from `render.yaml` with `autoDeployTrigger: checksPass`, so Render waits for GitHub checks. `.github/workflows/ci.yml` runs `npm ci` and `npm run build` on every push to `main` and on pull requests; keep `main` as the repository default branch.
