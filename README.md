@@ -1,6 +1,8 @@
-# DentalBro
+# Trustdent Supplies
 
-DentalBro is a TypeScript-first e-commerce MVP for dental students. It follows the capstone blueprint's feature-oriented monorepo structure and guest-checkout flow.
+Dental students in India need affordable instruments, typodonts and practical supplies without dealer commissions or hidden markups. Trustdent Supplies is a direct storefront: prices are shown up front, supplies can be filtered by academic year and category, and an order is placed without creating a customer account.
+
+The repository and workspace packages use the `DentalBro` name. It is a TypeScript-first e-commerce MVP with a feature-oriented monorepo structure and a guest-checkout flow.
 
 ## Workspace layout
 
@@ -80,3 +82,24 @@ Product categories are `instruments`, `typodonts`, `books`, and `deals`. Academi
 npm run build
 npm run typecheck --workspace @dentalbro/client
 ```
+
+## Deploying on Render
+
+Two Render services share this monorepo.
+
+**API (Web Service)**
+
+- Root directory: repository root
+- Build command: `npm install && npm run build --workspace @dentalbro/shared && npm run build --workspace @dentalbro/server`
+- Start command: `npm run start`
+- Environment: `MONGO_URI` (MongoDB Atlas connection string), `CLIENT_URL` (the deployed client origin, comma-separated if there are several)
+
+**Client (Static Site)**
+
+- Root directory: repository root
+- Build command: `npm install && npm run build --workspace @dentalbro/shared && npm run build --workspace @dentalbro/client`
+- Publish directory: `apps/client/dist`
+- Environment: `VITE_API_URL` set to `https://<api-service>.onrender.com/api`
+- Rewrite: `/*` to `/index.html` so React Router handles deep links
+
+Run `npm run seed` once from the API service shell to load the catalogue.
