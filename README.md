@@ -90,14 +90,14 @@ Two Render services share this monorepo.
 **API (Web Service)**
 
 - Root directory: repository root
-- Build command: `npm install && npm run build --workspace @dentalbro/shared && npm run build --workspace @dentalbro/server`
+- Build command: `npm install && npm run build --workspace @dentalbro/server`
 - Start command: `npm run start`
 - Environment: `MONGO_URI` (MongoDB Atlas connection string), `CLIENT_URL` (the deployed client origin, comma-separated if there are several)
 
 **Client (Static Site)**
 
 - Root directory: repository root
-- Build command: `npm install && npm run build --workspace @dentalbro/shared && npm run build --workspace @dentalbro/client`
+- Build command: `npm install && npm run build --workspace @dentalbro/client`
 - Publish directory: `apps/client/dist`
 - Environment: `VITE_API_URL` set to `https://<api-service>.onrender.com/api`
 - Rewrite: `/*` to `/index.html` so React Router handles deep links

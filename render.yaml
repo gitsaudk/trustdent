@@ -3,7 +3,7 @@ services:
     name: dentalbro-api
     runtime: node
     rootDir: .
-    buildCommand: npm install && npm run build --workspace @dentalbro/shared && npm run build --workspace @dentalbro/server
+    buildCommand: npm install && npm run build --workspace @dentalbro/server
     startCommand: npm run start --workspace @dentalbro/server
     healthCheckPath: /api/health
     autoDeployTrigger: checksPass
@@ -21,7 +21,7 @@ services:
     name: trustdent-client
     runtime: static
     rootDir: .
-    buildCommand: npm install && npm run build --workspace @dentalbro/shared && npm run build --workspace @dentalbro/client
+    buildCommand: npm install && npm run build --workspace @dentalbro/client
     staticPublishPath: ./apps/client/dist
     autoDeployTrigger: checksPass
     routes:

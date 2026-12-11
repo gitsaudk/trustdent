@@ -1,6 +1,6 @@
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { ArrowRight, Layers, MessageCircle, Tag } from "lucide-react";
-import { ACADEMIC_YEARS, PRODUCT_CATEGORIES, type AcademicYear, type ProductCategory } from "@dentalbro/shared";
+import { PRODUCT_CATEGORIES, type AcademicYear, type ProductCategory } from "@dentalbro/shared";
 import { useProducts } from "../hooks/useProducts";
 import { ProductCard } from "../components/ProductCard";
 import { ProductSkeleton } from "../components/ProductSkeleton";
@@ -40,7 +40,6 @@ export function HomePage({ mode = "home" }: { mode?: CatalogMode }) {
   const supplies = products.filter((product) => product.category !== "books" && product.category !== "deals");
   const jawSet = supplies.find((product) => product.name === "Homo Sapien Original Jaw Set");
   const showHighlights = !query.year && !query.category && !query.subCategory && !query.search;
-  const hasYearSpecificProducts = supplies.some((product) => product.year !== "all");
   const copy = sectionCopy[mode];
 
   function setFilter(key: string, value: string) {
@@ -161,18 +160,6 @@ export function HomePage({ mode = "home" }: { mode?: CatalogMode }) {
               </button>
             ))}
           </div>
-          {hasYearSpecificProducts && (
-            <div className="segmented" role="group" aria-label="Filter by academic year">
-              <button className={!query.year ? "active" : ""} aria-pressed={!query.year} onClick={() => setFilter("year", "")}>
-                All years
-              </button>
-              {ACADEMIC_YEARS.filter((year) => year !== "all").map((year) => (
-                <button key={year} className={query.year === year ? "active" : ""} aria-pressed={query.year === year} onClick={() => setFilter("year", year)}>
-                  {year}
-                </button>
-              ))}
-            </div>
-          )}
         </div>
 
         <ActiveFilterBar
@@ -183,15 +170,15 @@ export function HomePage({ mode = "home" }: { mode?: CatalogMode }) {
 
         {loading && <div className="product-grid">{Array.from({ length: 8 }, (_, index) => <ProductSkeleton key={index} />)}</div>}
         {error && <p role="alert" className="api-error">{error}</p>}
-        {!loading && !error && !products.length && (
+        {!loading && !error && !supplies.length && (
           <div className="empty-state">
             <p>No products match these filters.</p>
             <button className="button button-secondary" onClick={clearFilters}>Clear filters</button>
           </div>
         )}
-        {!loading && !error && !!products.length && (
+        {!loading && !error && !!supplies.length && (
           <div id="tooth-products" className="product-grid">
-            {products.map((product) => <ProductCard key={product._id} product={product} onAddToCart={addToCart} />)}
+            {supplies.map((product) => <ProductCard key={product._id} product={product} onAddToCart={addToCart} />)}
           </div>
         )}
 

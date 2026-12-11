@@ -5,7 +5,7 @@ The backend and frontend share the repository root as an npm workspaces monorepo
 ## API (Render web service)
 
 ```text
-Build: npm install && npm run build --workspace @dentalbro/shared && npm run build --workspace @dentalbro/server
+Build: npm install && npm run build --workspace @dentalbro/server
 Start: npm run start --workspace @dentalbro/server
 Health check: /api/health
 ```
@@ -15,7 +15,7 @@ Set `MONGO_URI` and `CLIENT_URL` in the Render dashboard. Render supplies `PORT`
 ## Client (Render static site)
 
 ```text
-Build: npm install && npm run build --workspace @dentalbro/shared && npm run build --workspace @dentalbro/client
+Build: npm install && npm run build --workspace @dentalbro/client
 Publish: apps/client/dist
 Rewrite: /* -> /index.html
 ```
