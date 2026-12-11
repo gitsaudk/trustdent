@@ -1,6 +1,9 @@
+# Names match the services already running in the Render dashboard
+# (https://trustdent.onrender.com and https://trustdent-1.onrender.com).
+# A Blueprint sync adopts services by name and applies this configuration.
 services:
   - type: web
-    name: dentalbro-api
+    name: trustdent
     runtime: node
     rootDir: .
     buildCommand: npm install && npm run build --workspace @dentalbro/server
@@ -18,7 +21,7 @@ services:
         sync: false
 
   - type: web
-    name: trustdent-client
+    name: trustdent-1
     runtime: static
     rootDir: .
     buildCommand: npm install && npm run build --workspace @dentalbro/client

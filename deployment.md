@@ -1,6 +1,12 @@
 # Deployment
 
-The backend and frontend share the repository root as an npm workspaces monorepo. `render.yaml` defines both Render services, so a Blueprint sync creates them from Git.
+The backend and frontend share the repository root as an npm workspaces monorepo. `render.yaml` defines both Render services using the names already running in the dashboard (`trustdent` for the API, `trustdent-1` for the static site), so a Blueprint sync adopts those services instead of creating new ones.
+
+## Blueprint sync
+
+In the Render dashboard choose **New + → Blueprint**, select this repository, and confirm the sync. Render matches resources by `name`; because `render.yaml` uses `trustdent` and `trustdent-1`, the sync applies the build commands, publish directory, rewrite rule, and health check to the existing services rather than creating duplicates. If Render asks how to handle existing resources, choose to adopt them. Values marked `sync: false` stay whatever is already set in the dashboard.
+
+If Render reports a name conflict or appends a suffix (for example `trustdent-1-2`), the Blueprint treated the service as new. Cancel the sync, delete the duplicate, and set the existing static site's Build Command to `npm install && npm run build --workspace @dentalbro/client` and Publish Directory to `apps/client/dist` by hand.
 
 ## API (Render web service)
 
@@ -20,7 +26,9 @@ Publish: apps/client/dist
 Rewrite: /* -> /index.html
 ```
 
-Set `VITE_API_URL` to the deployed API base URL ending in `/api`, for example `https://dentalbro-api.onrender.com/api`. The value is baked in at build time, so redeploy the static site after changing it.
+Set `VITE_API_URL` to the deployed API base URL ending in `/api`, for example `https://trustdent.onrender.com/api`. The value is baked in at build time, so redeploy the static site after changing it.
+
+The publish directory must be `apps/client/dist`, not `dist`. A service configured with Render's default `npm install && npm run build` and publish directory `dist` fails with `Publish directory dist does not exist` because this repo builds to the workspace folder.
 
 `apps/client/public/_redirects` also provides the SPA fallback for other static hosts. Vite copies it into `dist`.
 

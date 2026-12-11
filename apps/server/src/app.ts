@@ -6,12 +6,19 @@ import { productRoutes } from "./modules/products/product.routes.js";
 import { orderRoutes } from "./modules/orders/order.routes.js";
 import { errorMiddleware } from "./middlewares/error.middleware.js";
 
+// Browsers send origins without a trailing slash; normalize configured values
+// so a pasted "https://example.com/" still matches.
+function parseOrigins(value: string): string[] {
+  return value
+    .split(",")
+    .map((origin) => origin.trim().replace(/\/+$/, ""))
+    .filter(Boolean);
+}
+
 const app = express();
 app.use(helmet());
-const clientOrigins = (process.env.CLIENT_URL || "http://localhost:5173")
-  .split(",")
-  .map((origin) => origin.trim())
-  .filter(Boolean);
+const clientOrigins = parseOrigins(process.env.CLIENT_URL || "http://localhost:5173");
+console.log(`CORS allowed origins: ${clientOrigins.join(", ") || "none"}`);
 app.use(cors({ origin: clientOrigins.length ? clientOrigins : "http://localhost:5173" }));
 app.use(express.json({ limit: "1mb" }));
 app.use(rateLimit({
